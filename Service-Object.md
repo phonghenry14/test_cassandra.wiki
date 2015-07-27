@@ -6,6 +6,7 @@ Tất cả các service đều có điểm chung giống nhau là cách sử d�
 * Chấp nhận dữ liệu đầu vào
 * Xử lý dữ liệu
 * Trả về kết quả
+
 ## 3. Service Object Link::LoadOrCreate của Wanpick
 ### * Nhận dữ liệu đầu vào
 Là 1 url hoặc 1 page
