@@ -21,7 +21,7 @@ Giải thích các hàm cơ bản:
   Đầu tiên là kiểm tra xem page có đúng validate không. Đúng thì thực hiện tiếp việc tìm link bằng hàm `find_by_page_url` khi cố định khóa chính `domain` của link bằng với `page.domain` và `page_url` của link bằng `page.url`. Nếu tìm được thì trả về link vừa tìm thấy. Nếu không thì tiếp tục kiểm tra `URI(page.url)`, được thì sẽ thực hiện hàm `load_or_create_from_page_original_url!` còn không thì thực hiện hàm `create_from_page!`.
 * `from_wordpress! url, link_info`
 
-  Tìm link bằng hàm `find_by_url`. Nếu thấy thì trả về link vừa tìm được. Không thì thực hiện tiếp. Gọi ra hoặc tạo mới một domain bằng hàm `call` trong serive `Domain::LoadOrCreate`. Sau đó ta tạo 1 hash trên là attrs có các cặp key-value như sau:
+  Tìm link bằng hàm `find_by_url`. Nếu thấy thì trả về link vừa tìm được. Không thì thực hiện tiếp. Gọi ra hoặc tạo mới một domain bằng hàm `call` trong serive `Domain::LoadOrCreate` với các đầu vào là `url` và `link_info["site_name"]`. Sau đó ta tạo 1 hash trên là attrs có các cặp key-value như sau:
    `attrs = {`
 
      `doamin: domain.id,`
@@ -35,6 +35,7 @@ Giải thích các hàm cơ bản:
      `image_url: link_info["image_url"]`
 
   `}`
+Sau đó gọi hàm `create! attrs: attrs`
 ### * Trả về kết quả
 Sau khi xử lý xong thì service này sẽ trả về kết quả là link đã tìm thấy hoặc link vừa mới được tạo ra.
 ## 4. Kết luận
