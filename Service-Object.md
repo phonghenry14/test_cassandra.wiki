@@ -23,11 +23,17 @@ Giải thích các hàm cơ bản:
 
   Tìm link bằng hàm `find_by_url`. Nếu thấy thì trả về link vừa tìm được. Không thì thực hiện tiếp. Gọi ra hoặc tạo mới một domain bằng hàm `call` trong serive `Domain::LoadOrCreate`. Sau đó ta tạo 1 hash trên là attrs có các cặp key-value như sau:
    `attrs = {`
+
      `doamin: domain.id,`
+
      `page_url: url,`
+
      `title: Wp::Text.beautiful_text(link_info["title"]),`
+
      `description: Wp::Text.beautiful_text(link_info["description"]),`
+
      `image_url: link_info["image_url"]`
+
   `}`
 ### * Trả về kết quả
 Sau khi xử lý xong thì service này sẽ trả về kết quả là link đã tìm thấy hoặc link vừa mới được tạo ra.
