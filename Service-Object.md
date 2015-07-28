@@ -35,6 +35,7 @@ Giải thích các hàm cơ bản:
      `image_url: link_info["image_url"]`
 
   `}`
+
 Sau đó gọi hàm `create! attrs: attrs`
 ### * Trả về kết quả
 Sau khi xử lý xong thì service này sẽ trả về kết quả là link đã tìm thấy hoặc link vừa mới được tạo ra.
