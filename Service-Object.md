@@ -13,10 +13,10 @@ Là 1 url hoặc 1 page
 ### * Xử lý dữ liệu
 Thông qua các hàm `from_url!`, `from_page!` và `from_wordpress!` để xem link này đã tồn tại hay chưa? Nếu đã tồn tại thì trả về chính link đấy. Nếu chưa thì dùng các hàm `create_from_page!`, `create!` để tạo ra link mới.
 Giải thích các hàm cơ bản:
-* `from_url! url, html, ua`
+* `from_url! url, html, ua` # load link từ url đầu vào (nếu có)
 
   Đầu tiên hàm dựa vào url đã có để tìm xem có link nào có url như vậy trong dữ liệu chưa? Bằng cách sử dụng hàm `find_by_url` trong model link. Hàm này sẽ từ url đầu vào mà lấy ra được `domain` và `page_url`, là 2 khóa của link. Từ đây sẽ tìm được link (nếu có). Nếu không tìm được link trong model Link thì sẽ chuyển sang thực hiện hàm `from_page!` với `page = Wp::Link.new url, ua, html`.
-* `from_page! page`
+* `from_page! page` # load link từ page (có sẵn hoặc được tạo ra thừ url)
 
   Đầu tiên là kiểm tra xem page có đúng validate không. Đúng thì thực hiện tiếp việc tìm link bằng hàm `find_by_page_url` khi cố định khóa chính `domain` của link bằng với `page.domain` và `page_url` của link bằng `page.url`. Nếu tìm được thì trả về link vừa tìm thấy. Nếu không thì tiếp tục kiểm tra `URI(page.url)`, được thì sẽ thực hiện hàm `load_or_create_from_page_original_url!` còn không thì thực hiện hàm `create_from_page!`.
 * `from_wordpress! url, link_info`
