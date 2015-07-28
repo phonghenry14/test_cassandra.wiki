@@ -74,13 +74,13 @@ Giải thích các hàm cơ bản:
 * `execute_after_create link, page`
 
   Đầu tiên kiểm tra page, nếu `nil` thì gán bằng `Wp::Link.new page_url`. Sau đó gán `link.origin_html = page.try :html`. sau đó chạy các hàm:
-`OfflineContent.load_or_create! link.bridge_id, Settings.devices.iphone, page`
+  `OfflineContent.load_or_create! link.bridge_id, Settings.devices.iphone, page`
 
-`Link::KeywordProcessor.new(link).update_keywords!`
+  `Link::KeywordProcessor.new(link).update_keywords!`
 
-`Link::Storage::OriginHTML.new(link).store`
+  `Link::Storage::OriginHTML.new(link).store`
 
-  để tạo dữ liệu đọc offline. 
+   để tạo dữ liệu đọc offline. 
 
 * `write_log_for_url_with_parameter page_url`
 
