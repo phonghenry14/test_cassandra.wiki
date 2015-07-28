@@ -85,6 +85,7 @@ Giải thích các hàm cơ bản:
 * `write_log_for_url_with_parameter page_url`
 
   Hàm tạo log cho url.
+
 ### * Trả về kết quả
 Sau khi xử lý xong thì service này sẽ trả về kết quả là link đã tìm thấy hoặc link vừa mới được tạo ra.
 ## 4. Kết luận
