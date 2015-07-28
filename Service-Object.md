@@ -14,7 +14,7 @@ Là 1 url hoặc 1 page
 Thông qua các hàm from_url!, from_page! và from_wordpress! để xem link này đã tồn tại hay chưa? Nếu đã tồn tại thì trả về chính link đấy. Nếu chưa thì dùng các hàm create_from_page!, create! để tạo ra link mới.
 Giải thích các hàm cơ bản:
 * from_url! url, html, ua
-  Đầu tiên hàm dựa vào url đã có để tìm xem có link nào có url như vậy trong dữ liệu chưa? Bằng cách sử dụng hàm 'find_by_url' trong model link. Hàm này sẽ từ url đầu vào mà lấy ra được domain và page_url, là 2 khóa của link. Từ đây sẽ tìm được link (nếu có). Nếu không tìm được link trong model Link thì sẽ chuyển sang thực hiện hàm from_page!
+  Đầu tiên hàm dựa vào url đã có để tìm xem có link nào có url như vậy trong dữ liệu chưa? Bằng cách sử dụng hàm `find_by_url` trong model link. Hàm này sẽ từ url đầu vào mà lấy ra được domain và page_url, là 2 khóa của link. Từ đây sẽ tìm được link (nếu có). Nếu không tìm được link trong model Link thì sẽ chuyển sang thực hiện hàm from_page!
 ### * Trả về kết quả
 Sau khi xử lý xong thì service này sẽ trả về kết quả là link đã tìm thấy hoặc link vừa mới được tạo ra.
 ## 4. Kết luận
